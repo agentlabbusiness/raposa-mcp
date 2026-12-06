@@ -2,10 +2,7 @@
 
 [![Raposa Aval — human approval MCP on mcprush](https://mcprush.com/badge/darius-ceponas-raposa-aval-human-approval-mcp/score.svg)](https://mcprush.com/darius-ceponas/raposa-aval-human-approval-mcp)
 
-**Raposa Aval** is a human-approval MCP server by DC ESCRYPT (https://raposa.group).
-It gives an agent one honest capability: before a high-stakes action runs, a named human
-must explicitly approve it. The API is served from EU infrastructure; approvals are sealed
-in a hash-chained audit log that can be exported for an auditor.
+**Raposa Aval** is a human approval product. The `raposa-mcp` server is a client of the Approval API: it requests an approval and returns the decision. An approved result is not an execution receipt. The calling workflow must gate its next action on that result. The MCP client does not execute payments or expose Agent Core execution or reconciliation.
 
 https://dcescrypt.com · [Documentation](https://raposa.group/docs/) · [Get a sandbox key](https://raposa.group/start/)
 
@@ -29,7 +26,7 @@ a rejection, an expiry, a timeout — returns `approved: false`. Silence is neve
 | `expired` | `false` | The TTL elapsed with no decision — do not proceed; no decision will arrive for the id |
 | `timeout` | `false` | Nobody answered within `wait_sec` — the request stays open until its TTL; check later with `get_approval` |
 
-The agent must branch on `approved`; the tool result never leaks a key or a secret.
+The calling workflow must branch on `approved`. Keep your API key in the configured credential environment, not in tool input or workflow logs.
 A decided approval is final: a second decision on the same id is refused with HTTP 409.
 Every decision lands in the hash-chained audit log (`/v1/audit/verify`, `/v1/audit/export`).
 
@@ -47,8 +44,7 @@ Agent ──tool call──▶ MCP server (raposa-mcp) ──HTTPS, Bearer RAPOS
 
 * The MCP server holds only the client API key. It reads `RAPOSA_API_KEY` from its environment
   and never includes it in tool inputs or outputs.
-* Approvals are scoped per API key: one customer can never read or decide another customer's
-  requests — foreign ids answer `404 Approval not found`, and only an operator key can decide.
+* Use an API key scoped to your account. The approval read endpoint returns `404 Approval not found` for requests outside that key’s scope; a client key does not grant operator privileges.
 * Decisions carry the approver identity and a comment; re-deciding is refused.
 
 ## 3 · Getting an API key
@@ -269,7 +265,7 @@ the supported way; this README makes no gateway end-to-end claim.
 | `HTTP 401 Invalid API key` on a direct API call | key revoked or mistyped | re-read the value from your vault; rotate from the account page |
 | `404 Approval not found` on the right id | another key’s approval, or the id is mis-typed | approvals are tenant-scoped; use the key that created it |
 | `429 … Rate limit exceeded (60/min for your plan)` | per-key per-minute rate limit (abuse guard, stays on every plan) | honour `Retry-After`; batch agent work |
-| `409` on a second decision | the approval already reached a terminal state | terminal decisions are final and immutable |
+| `409` on a second decision | the approval already reached a terminal state | the API rejects a second decision on the same request |
 | `timeout` with nobody awake | `wait_sec` elapsed at 5-second polling | the request stays open until TTL; ask the human, then `get_approval` |
 | client hangs ~1 min on first call | cold start of a hosted/gateway server or package cache | retry; the second call is fast |
 | claim link says `410 gone` | the one-time link was already opened or expired (24 h) | the key was already shown once; register again to receive a new link |
