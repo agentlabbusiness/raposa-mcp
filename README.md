@@ -293,3 +293,9 @@ repository with its own suite; these pytest runs do not exercise it.
 * Contact: contact@raposa.group
 
 Raposa Aval is a DC ESCRYPT product.
+
+## Where Raposa MCP fits
+
+This client uses the Raposa Aval Approval API. In the protected backend, Agent Core enforces approved actions, Trust Fabric checks required trust evidence, and Interlayer Sync delivers signed receipts. DRIDAM governs structured review, verification, integrity and acceptance; its standalone evidence is separate from Raposa’s production sandbox validation. Financial Execution Safety / Stripe Adapter is a separate backend path with Stripe Sandbox evidence only.
+
+See the [public architecture](https://raposa.group/docs/#workflow-architecture), [client quick start](https://raposa.group/docs/#quick-start) and [verified evidence](https://raposa.group/docs/#verified-results).
