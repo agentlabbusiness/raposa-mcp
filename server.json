@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "group.raposa/raposa-mcp",
-  "title": "Raposa Aval — human approval",
-  "description": "Human approval for AI agents: a named person approves or rejects, silence is not consent.",
+  "title": "Raposa Aval — Approval API client",
+  "description": "RAPOSA Approval API client: human decisions and audit records. Protected execution is separate.",
   "repository": {
     "url": "https://github.com/agentlabbusiness/raposa-mcp",
     "source": "github"
