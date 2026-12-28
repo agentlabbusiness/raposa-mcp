@@ -303,3 +303,5 @@ See the [public architecture](https://raposa.group/docs/#workflow-architecture),
 ## Verification scope
 
 Local regression checks on December 28, 2026 passed for the tested Agent Core adapters, including stale revision rejection and independently verifiable receipts. The n8n node passed 14 local tests. These client integrations expose the Approval API. Protected execution requires a supported backend path, and these checks do not establish guarantees for arbitrary CRM operations. See the [architecture and evidence](https://raposa.group/docs/#verified-results).
+
+See [public scenarios](https://raposa.group/docs/#public-scenarios) for the distinction between an approval, an execution result and reconciliation.
